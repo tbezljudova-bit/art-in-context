@@ -38,12 +38,11 @@ export default function App() {
   useEffect(() => {
     setChapter('studio')
     setEventId(null)
-    setFocus(artwork.studioProcess.focus)
+    setFocus(OVERVIEW)
   }, [artwork.id])
 
   useEffect(() => {
     if (chapter === 'studio') {
-      setFocus(artwork.studioProcess.focus)
       setEventId(null)
       return
     }
@@ -98,7 +97,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen pb-10">
-      <header className="border-b border-rule bg-void/90 backdrop-blur-md">
+      <header className="relative z-30 border-b border-rule bg-void/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 md:flex-row md:items-end md:justify-between md:px-8">
           <div>
             <p className="font-serif text-[30px] tracking-tight text-ivory md:text-[34px]">
@@ -140,7 +139,10 @@ export default function App() {
         <aside className="flex min-h-[640px] flex-col border border-rule bg-panel/90 p-4 md:p-5 lg:sticky lg:top-4 lg:max-h-[calc(100vh-1.5rem)]">
           <ChapterRail
             chapter={chapter}
-            onChapter={setChapter}
+            onChapter={(next) => {
+              setChapter(next)
+              if (next === 'studio') setFocus(artwork.studioProcess.focus)
+            }}
             reach={reach}
             onReach={setReach}
             stepLabel={stepLabel}

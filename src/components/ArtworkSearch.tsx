@@ -70,7 +70,7 @@ export function ArtworkSearch({ currentId, onSelect }: ArtworkSearchProps) {
       {open && (
         <ul
           role="listbox"
-          className="absolute z-40 mt-1 max-h-72 w-full overflow-auto rounded-sm border border-rule-strong bg-panel py-1 shadow-2xl"
+          className="absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded-sm border border-rule-strong bg-panel py-1 shadow-2xl"
         >
           {results.length === 0 && (
             <li className="px-3 py-2 text-[13px] text-ivory-muted">No matches</li>

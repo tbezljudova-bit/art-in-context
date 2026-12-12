@@ -39,7 +39,7 @@ export function GalleryStrip({ artworks, currentId, onSelect }: GalleryStripProp
 
   return (
     <div
-      className="relative border-y border-rule bg-panel/80"
+      className="relative z-10 border-y border-rule bg-panel/80"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
