@@ -22,6 +22,12 @@ An interactive, museum-grade web app for exploring famous public-domain artworks
 
 Images are bundled locally under `public/artworks/` (Wikimedia Commons / open-access sources).
 
+## Live site
+
+**https://tbezljudova-bit.github.io/art-in-context/**
+
+Deployed from `main` via GitHub Pages (GitHub Actions).
+
 ## Local development
 
 ```bash
@@ -35,6 +41,7 @@ Then open the URL Vite prints (usually `http://localhost:5173`).
 npm run build    # typecheck + production bundle
 npm run preview  # serve the production build
 ```
+
 
 ## Adding a new artwork
 
