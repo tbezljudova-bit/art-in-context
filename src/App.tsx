@@ -49,7 +49,8 @@ export default function App() {
     const next = pickDefaultEvent(chapterEvents)
     setEventId(next?.id ?? null)
     setFocus(next?.focus ?? OVERVIEW)
-  }, [chapter, artwork.id, reach])
+    // artwork switches reset via the effect above (chapter → studio); avoid racing zoom
+  }, [chapter, reach, chapterEvents])
 
   const activeEvent =
     chapterEvents.find((event) => event.id === eventId) ?? chapterEvents[0] ?? null
