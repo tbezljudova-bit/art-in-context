@@ -17,7 +17,7 @@ export const artworks: Artwork[] = [
     creationYearEnd: 1889.48,
     medium: 'Oil on canvas',
     dimensions: '73.7 × 92.1 cm (29 × 36¼ in)',
-    aspectRatio: 1280 / 989,
+    aspectRatio: 1280 / 1022,
     museum: 'The Museum of Modern Art',
     location: 'New York',
     imageSrc: '/artworks/starry-night.jpg',
@@ -38,6 +38,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-asylum',
         title: 'Admission to Saint-Paul-de-Mausole',
+        shortLabel: 'Asylum admission',
         dateLabel: '8 May 1889',
         year: 1889.35,
         ring: 'artist',
@@ -62,6 +63,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-letter-theo',
         title: 'Letter to Theo on night and cypresses',
+        shortLabel: 'Letter to Theo',
         dateLabel: 'c. 17–18 June 1889',
         year: 1889.46,
         ring: 'artist',
@@ -83,6 +85,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-barred-window',
         title: 'Barred east window as viewpoint',
+        shortLabel: 'Barred east window',
         dateLabel: 'May–June 1889',
         year: 1889.4,
         ring: 'artist',
@@ -102,6 +105,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-wet-into-wet',
         title: 'Rapid wet-into-wet execution',
+        shortLabel: 'Wet-into-wet paint',
         dateLabel: 'June 1889',
         year: 1889.46,
         ring: 'artist',
@@ -123,6 +127,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-boulanger',
         title: 'Boulanger crisis in the Third Republic',
+        shortLabel: 'Boulanger crisis',
         dateLabel: '1887–1889',
         year: 1889.1,
         ring: 'politics',
@@ -144,6 +149,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-exposition',
         title: 'Exposition Universelle & Eiffel Tower',
+        shortLabel: "Paris World's Fair",
         dateLabel: 'May–October 1889',
         year: 1889.4,
         ring: 'politics',
@@ -163,6 +169,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-astronomy',
         title: 'Popular astronomy & the night sky',
+        shortLabel: 'Popular astronomy',
         dateLabel: '1880s',
         year: 1888,
         ring: 'world',
@@ -184,6 +191,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-japonisme',
         title: 'Japonisme still shaping European painting',
+        shortLabel: 'Japonisme influence',
         dateLabel: '1880s',
         year: 1888.5,
         ring: 'world',
@@ -203,6 +211,7 @@ export const artworks: Artwork[] = [
       {
         id: 'sn-theo-support',
         title: 'Theo’s financial and emotional support',
+        shortLabel: "Theo’s support",
         dateLabel: '1880–1890',
         year: 1889,
         ring: 'artist',
@@ -253,6 +262,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-series',
         title: 'Thirty-six Views of Mount Fuji launched',
+        shortLabel: 'Fuji print series',
         dateLabel: 'c. 1830–1832',
         year: 1831,
         ring: 'artist',
@@ -273,6 +283,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-prussian-blue',
         title: 'Imported Prussian blue in ukiyo-e',
+        shortLabel: 'Prussian blue',
         dateLabel: '1820s–1830s',
         year: 1829,
         ring: 'world',
@@ -292,6 +303,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-tempo',
         title: 'Hokusai’s late-career reinvention',
+        shortLabel: 'Late-career reinvention',
         dateLabel: '1830s',
         year: 1831,
         ring: 'artist',
@@ -311,6 +323,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-edo-sea',
         title: 'Coastal shipping & Edo’s maritime world',
+        shortLabel: 'Edo coastal shipping',
         dateLabel: 'Early 19th century',
         year: 1830,
         ring: 'world',
@@ -330,6 +343,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-tokugawa',
         title: 'Tokugawa peace under strain',
+        shortLabel: 'Tokugawa strain',
         dateLabel: 'Late Edo period',
         year: 1830,
         ring: 'politics',
@@ -351,6 +365,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-tempo-famine',
         title: 'Tenpō famine begins',
+        shortLabel: 'Tenpō famine',
         dateLabel: '1833–1837',
         year: 1833,
         ring: 'politics',
@@ -372,6 +387,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-perspective',
         title: 'Western perspective absorbed into ukiyo-e',
+        shortLabel: 'Western perspective',
         dateLabel: 'Late 18th–early 19th c.',
         year: 1825,
         ring: 'world',
@@ -391,6 +407,7 @@ export const artworks: Artwork[] = [
       {
         id: 'gw-fuji-cult',
         title: 'Fuji pilgrimage culture',
+        shortLabel: 'Fuji pilgrimage',
         dateLabel: 'Edo period',
         year: 1830,
         ring: 'world',
@@ -441,6 +458,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-july',
         title: 'July Revolution (Trois Glorieuses)',
+        shortLabel: 'July Revolution',
         dateLabel: '27–29 July 1830',
         year: 1830.57,
         ring: 'politics',
@@ -461,6 +479,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-ordinances',
         title: 'Saint-Cloud Ordinances',
+        shortLabel: 'Saint-Cloud Ordinances',
         dateLabel: '25 July 1830',
         year: 1830.56,
         ring: 'politics',
@@ -480,6 +499,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-letter',
         title: 'Delacroix resolves to “paint for the homeland”',
+        shortLabel: 'Paint for homeland',
         dateLabel: 'October 1830',
         year: 1830.79,
         ring: 'artist',
@@ -499,6 +519,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-salon',
         title: 'Salon of 1831 exhibition',
+        shortLabel: 'Salon of 1831',
         dateLabel: '1831',
         year: 1831.3,
         ring: 'artist',
@@ -518,6 +539,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-notre-dame',
         title: 'Notre-Dame on the horizon',
+        shortLabel: 'Notre-Dame horizon',
         dateLabel: 'July 1830 / painted 1830',
         year: 1830.6,
         ring: 'politics',
@@ -537,6 +559,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-press',
         title: 'Press freedom as revolutionary cause',
+        shortLabel: 'Press freedom',
         dateLabel: '1830',
         year: 1830.5,
         ring: 'world',
@@ -556,6 +579,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-romanticism',
         title: 'Romantic history painting at full pitch',
+        shortLabel: 'Romantic history',
         dateLabel: '1820s–1830s',
         year: 1828,
         ring: 'world',
@@ -575,6 +599,7 @@ export const artworks: Artwork[] = [
       {
         id: 'lib-louis-philippe',
         title: 'Louis-Philippe becomes “Citizen King”',
+        shortLabel: 'Citizen King',
         dateLabel: 'August 1830',
         year: 1830.6,
         ring: 'politics',
@@ -625,6 +650,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-tronie',
         title: 'Tronie tradition in Dutch painting',
+        shortLabel: 'Tronie tradition',
         dateLabel: '17th century',
         year: 1665,
         ring: 'artist',
@@ -645,6 +671,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-ultramarine',
         title: 'Costly ultramarine in the turban',
+        shortLabel: 'Costly ultramarine',
         dateLabel: 'c. 1665',
         year: 1665,
         ring: 'artist',
@@ -664,6 +691,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-delft',
         title: 'Vermeer working in Delft',
+        shortLabel: 'Vermeer in Delft',
         dateLabel: '1650s–1675',
         year: 1665,
         ring: 'artist',
@@ -683,6 +711,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-anglo-dutch',
         title: 'Second Anglo-Dutch War',
+        shortLabel: 'Anglo-Dutch War',
         dateLabel: '1665–1667',
         year: 1665.5,
         ring: 'politics',
@@ -704,6 +733,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-republic',
         title: 'Dutch Republic’s Golden Age wealth',
+        shortLabel: 'Golden Age wealth',
         dateLabel: 'Mid-17th century',
         year: 1660,
         ring: 'politics',
@@ -723,6 +753,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-optics',
         title: 'Camera obscura debates',
+        shortLabel: 'Camera obscura',
         dateLabel: '17th century / modern scholarship',
         year: 1665,
         ring: 'world',
@@ -744,6 +775,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-turban',
         title: 'Orientalizing costume fashions',
+        shortLabel: 'Costume fashions',
         dateLabel: '17th century',
         year: 1664,
         ring: 'world',
@@ -763,6 +795,7 @@ export const artworks: Artwork[] = [
       {
         id: 'pe-guild',
         title: 'Guild of Saint Luke membership',
+        shortLabel: 'Guild membership',
         dateLabel: 'From 1653',
         year: 1653,
         ring: 'artist',
@@ -813,6 +846,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-wreck',
         title: 'Wreck of the Méduse',
+        shortLabel: 'Méduse shipwreck',
         dateLabel: '2 July 1816',
         year: 1816.5,
         ring: 'politics',
@@ -833,6 +867,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-survivors',
         title: 'Survivors’ testimony published',
+        shortLabel: "Survivors’ testimony",
         dateLabel: '1817',
         year: 1817,
         ring: 'politics',
@@ -852,6 +887,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-morgue',
         title: 'Hospital and morgue studies',
+        shortLabel: 'Morgue studies',
         dateLabel: '1818–1819',
         year: 1818.7,
         ring: 'artist',
@@ -871,6 +907,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-model',
         title: 'Scale model of the raft',
+        shortLabel: 'Raft scale model',
         dateLabel: '1818',
         year: 1818.4,
         ring: 'artist',
@@ -890,6 +927,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-restoration',
         title: 'Bourbon Restoration politics',
+        shortLabel: 'Bourbon Restoration',
         dateLabel: '1814–1830',
         year: 1818,
         ring: 'politics',
@@ -909,6 +947,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-salon-1819',
         title: 'Salon of 1819 controversy',
+        shortLabel: 'Salon of 1819',
         dateLabel: '1819',
         year: 1819.5,
         ring: 'artist',
@@ -928,6 +967,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-abolition',
         title: 'Slavery & the Senegal expedition',
+        shortLabel: 'Senegal expedition',
         dateLabel: '1816 context',
         year: 1816,
         ring: 'world',
@@ -949,6 +989,7 @@ export const artworks: Artwork[] = [
       {
         id: 'rm-romantic',
         title: 'Modern subject for Romantic painting',
+        shortLabel: 'Modern subject',
         dateLabel: '1810s–1820s',
         year: 1819,
         ring: 'world',
@@ -999,6 +1040,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-1874-show',
         title: 'First Impressionist exhibition',
+        shortLabel: 'First Impressionists',
         dateLabel: 'April–May 1874',
         year: 1874.3,
         ring: 'artist',
@@ -1019,6 +1061,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-leroy',
         title: 'Louis Leroy’s satirical review',
+        shortLabel: "Leroy’s review",
         dateLabel: '25 April 1874',
         year: 1874.3,
         ring: 'world',
@@ -1038,6 +1081,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-le-havre',
         title: 'Le Havre harbor at dawn',
+        shortLabel: 'Le Havre dawn',
         dateLabel: 'November 1872',
         year: 1872.85,
         ring: 'artist',
@@ -1057,6 +1101,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-franco-prussian',
         title: 'Aftermath of the Franco-Prussian War',
+        shortLabel: 'Franco-Prussian War',
         dateLabel: '1870–1871',
         year: 1871,
         ring: 'politics',
@@ -1078,6 +1123,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-third-republic',
         title: 'Early Third Republic',
+        shortLabel: 'Third Republic',
         dateLabel: 'From 1870',
         year: 1872,
         ring: 'politics',
@@ -1097,6 +1143,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-tubes',
         title: 'Portable paint tubes & outdoor practice',
+        shortLabel: 'Paint tubes',
         dateLabel: 'Mid–late 19th century',
         year: 1870,
         ring: 'world',
@@ -1116,6 +1163,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-haussmann',
         title: 'Modern Paris & new art markets',
+        shortLabel: 'New art markets',
         dateLabel: '1850s–1870s',
         year: 1870,
         ring: 'world',
@@ -1135,6 +1183,7 @@ export const artworks: Artwork[] = [
       {
         id: 'is-dating',
         title: 'Dating debates around the canvas',
+        shortLabel: 'Dating debates',
         dateLabel: '1872 / sometimes questioned',
         year: 1872.85,
         ring: 'artist',

@@ -31,11 +31,6 @@ function polarToPercent(angleDeg: number, rx: number, ry: number) {
   }
 }
 
-function shortenLabel(title: string): string {
-  if (title.length <= 24) return title
-  return `${title.slice(0, 22).trim()}…`
-}
-
 export function ContextStage({ artwork, events, selectedId, onSelect }: ContextStageProps) {
   const selected = events.find((item) => item.event.id === selectedId)?.event
 
@@ -166,7 +161,7 @@ export function ContextStage({ artwork, events, selectedId, onSelect }: ContextS
                 />
                 <span
                   className={[
-                    'max-w-[104px] rounded-sm border px-1.5 py-1 backdrop-blur-[1px] transition-colors duration-200',
+                    'whitespace-nowrap rounded-sm border px-1.5 py-1 backdrop-blur-[1px] transition-colors duration-200',
                     selectedNode
                       ? 'border-rule-strong bg-paper shadow-sm'
                       : 'border-transparent bg-linen/90 group-hover:border-rule group-hover:bg-paper',
@@ -178,8 +173,8 @@ export function ContextStage({ artwork, events, selectedId, onSelect }: ContextS
                   >
                     {RING_META[event.ring].short}
                   </span>
-                  <span className="mt-0.5 block text-[10.5px] leading-snug text-ink">
-                    {shortenLabel(event.title)}
+                  <span className="mt-0.5 block text-[11px] leading-snug text-ink">
+                    {event.shortLabel}
                   </span>
                 </span>
               </span>

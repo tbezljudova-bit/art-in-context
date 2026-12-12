@@ -12,6 +12,8 @@ export interface SourceLink {
 export interface ContextEvent {
   id: string
   title: string
+  /** Crisp 2–4 word ring label shown on the stage (never truncated) */
+  shortLabel: string
   dateLabel: string
   /** Approximate year (decimal allowed for mid-year), used for time-window filtering */
   year: number
