@@ -1,5 +1,13 @@
 import type { Artwork } from '../types/artwork'
 
+/** Resolve public/ assets against Vite base (works on GitHub Pages subpath). */
+function publicAsset(path: string): string {
+  const base = import.meta.env.BASE_URL
+  const normalized = path.replace(/^\/+/, '')
+  return `${base}${normalized}`
+}
+
+
 /**
  * Pilot dataset for Art in Context.
  * Dates, durations, and causal language are hedged where scholarship is uncertain.
@@ -20,7 +28,7 @@ export const artworks: Artwork[] = [
     aspectRatio: 1280 / 1022,
     museum: 'The Museum of Modern Art',
     location: 'New York',
-    imageSrc: '/artworks/starry-night.jpg',
+    imageSrc: publicAsset('artworks/starry-night.jpg'),
     imageCredit: 'Public domain · Wikimedia Commons / Google Art Project',
     studioProcess: {
       durationLabel: 'About 2 days (a mid-June weekend)',
@@ -244,7 +252,7 @@ export const artworks: Artwork[] = [
     aspectRatio: 1280 / 860,
     museum: 'Multiple impressions (e.g., Met, British Museum)',
     location: 'Edo (Tokyo), Japan',
-    imageSrc: '/artworks/great-wave.jpg',
+    imageSrc: publicAsset('artworks/great-wave.jpg'),
     imageCredit: 'Public domain · Wikimedia Commons',
     studioProcess: {
       durationLabel: 'Design c. 1830–31; collaborative print production',
@@ -440,7 +448,7 @@ export const artworks: Artwork[] = [
     aspectRatio: 1280 / 1027,
     museum: 'Musée du Louvre',
     location: 'Paris',
-    imageSrc: '/artworks/liberty.jpg',
+    imageSrc: publicAsset('artworks/liberty.jpg'),
     imageCredit: 'Public domain · Wikimedia Commons / Louvre',
     studioProcess: {
       durationLabel: 'Roughly September–December 1830',
@@ -632,7 +640,7 @@ export const artworks: Artwork[] = [
     aspectRatio: 1861 / 2663,
     museum: 'Mauritshuis',
     location: 'The Hague',
-    imageSrc: '/artworks/pearl-earring.jpg',
+    imageSrc: publicAsset('artworks/pearl-earring.jpg'),
     imageCredit: 'Public domain · Wikimedia Commons / Mauritshuis',
     studioProcess: {
       durationLabel: 'Unknown; likely weeks to a few months',
@@ -828,7 +836,7 @@ export const artworks: Artwork[] = [
     aspectRatio: 1280 / 874,
     museum: 'Musée du Louvre',
     location: 'Paris',
-    imageSrc: '/artworks/raft-medusa.jpg',
+    imageSrc: publicAsset('artworks/raft-medusa.jpg'),
     imageCredit: 'Public domain · Wikimedia Commons / Louvre',
     studioProcess: {
       durationLabel: 'About 18 months of research and painting',
@@ -1022,7 +1030,7 @@ export const artworks: Artwork[] = [
     aspectRatio: 1280 / 993,
     museum: 'Musée Marmottan Monet',
     location: 'Paris',
-    imageSrc: '/artworks/impression-sunrise.jpg',
+    imageSrc: publicAsset('artworks/impression-sunrise.jpg'),
     imageCredit: 'Public domain · Wikimedia Commons / Musée Marmottan Monet',
     studioProcess: {
       durationLabel: 'Likely a short campaign; exact hours unknown',
