@@ -4,14 +4,15 @@ An interactive, museum-grade web app for exploring famous public-domain artworks
 
 ## Features
 
-- Rectangular artwork plates (true original proportions — no circular crop)
-- Three concentric context rings with non-overlapping event nodes
-- Sticky inline detail panel with **Why it matters to the painting** first
-- Creation duration & studio-process notes near the artwork
-- Time-window reach (`Creation year`, `±1`, `±2`, `±5`) and ring filters
-- Artwork switcher across a curated pilot set of 6 verified works
+- Dark-room spotlight gallery with smooth canvas pan/zoom into story focus regions
+- Top search + horizontal strip of **10** curated public-domain artworks
+- Rectangular plates (true proportions — no circular crop, no ring diagram)
+- Chapter rail: Studio Process, Artist’s Life, Politics & Power, Culture & World
+- **Why it matters to the painting** leads every event card
+- Time reach filters and Prev/Next guided steps
+- Full-screen inspect lightbox
 
-## Pilot artworks
+## Curated artworks (10)
 
 1. *The Starry Night* — Vincent van Gogh (default)
 2. *The Great Wave off Kanagawa* — Katsushika Hokusai
@@ -19,8 +20,12 @@ An interactive, museum-grade web app for exploring famous public-domain artworks
 4. *Girl with a Pearl Earring* — Johannes Vermeer
 5. *The Raft of the Medusa* — Théodore Géricault
 6. *Impression, Sunrise* — Claude Monet
+7. *The Night Watch* — Rembrandt van Rijn
+8. *Wanderer above the Sea of Fog* — Caspar David Friedrich
+9. *The Birth of Venus* — Sandro Botticelli
+10. *The Scream* — Edvard Munch
 
-Images are bundled locally under `public/artworks/` (Wikimedia Commons / open-access sources).
+Images are bundled locally under `public/artworks/` and resolved with `import.meta.env.BASE_URL` for GitHub Pages.
 
 ## Live site
 

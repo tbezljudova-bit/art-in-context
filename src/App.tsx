@@ -1,107 +1,172 @@
 import { useEffect, useMemo, useState } from 'react'
 import { artworks, defaultArtworkId, getArtworkById } from './data/artworks'
-import type { RingId, TimeReach } from './types/artwork'
-import { ArtworkSwitcher } from './components/ArtworkSwitcher'
-import { TimeReachSelector } from './components/TimeReachSelector'
-import { RingFilters } from './components/RingFilters'
-import { StudioProcessCard } from './components/StudioProcessCard'
-import { ContextStage } from './components/ContextStage'
-import { DetailPanel } from './components/DetailPanel'
+import type { ChapterId, FocusRegion, ThemeId, TimeReach } from './types/artwork'
+import { ArtworkSearch } from './components/ArtworkSearch'
+import { GalleryStrip } from './components/GalleryStrip'
+import { SpotlightCanvas } from './components/SpotlightCanvas'
+import { InspectLightbox } from './components/InspectLightbox'
+import { ChapterRail } from './components/ChapterRail'
+import { StoryPanel } from './components/StoryPanel'
 import { pickDefaultEvent, useFilteredEvents } from './hooks/useFilteredEvents'
 
-const ALL_RINGS: RingId[] = ['artist', 'politics', 'world']
+const OVERVIEW: FocusRegion = { x: 50, y: 50, scale: 1 }
 
 export default function App() {
   const [artworkId, setArtworkId] = useState(defaultArtworkId)
+  const [chapter, setChapter] = useState<ChapterId>('studio')
   const [reach, setReach] = useState<TimeReach>('5')
-  const [activeRings, setActiveRings] = useState<RingId[]>(ALL_RINGS)
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
+  const [eventId, setEventId] = useState<string | null>(null)
+  const [focus, setFocus] = useState<FocusRegion>(OVERVIEW)
+  const [lightbox, setLightbox] = useState(false)
+  const [showPins, setShowPins] = useState(true)
 
   const artwork = getArtworkById(artworkId) ?? artworks[0]
-  const eventViews = useFilteredEvents(artwork, reach, activeRings)
+  const themeFilter: ThemeId | 'all' =
+    chapter === 'studio' ? 'all' : (chapter as ThemeId)
 
-  const selectableEvents = useMemo(
-    () => eventViews.filter((view) => view.emphasized).map((view) => view.event),
-    [eventViews],
+  const filteredEvents = useFilteredEvents(
+    artwork,
+    reach,
+    chapter === 'studio' ? 'all' : themeFilter,
   )
 
+  const chapterEvents = useMemo(() => {
+    if (chapter === 'studio') return []
+    return filteredEvents.filter((event) => event.ring === chapter)
+  }, [filteredEvents, chapter])
+
   useEffect(() => {
-    const next = pickDefaultEvent(artwork, selectableEvents)
-    setSelectedEventId(next?.id ?? null)
-  }, [artwork.id, reach, activeRings.join('|')])
+    setChapter('studio')
+    setEventId(null)
+    setFocus(artwork.studioProcess.focus)
+  }, [artwork.id])
 
-  const selectedEvent =
-    artwork.events.find((event) => event.id === selectedEventId) ??
-    selectableEvents[0] ??
-    null
+  useEffect(() => {
+    if (chapter === 'studio') {
+      setFocus(artwork.studioProcess.focus)
+      setEventId(null)
+      return
+    }
+    const next = pickDefaultEvent(chapterEvents)
+    setEventId(next?.id ?? null)
+    setFocus(next?.focus ?? OVERVIEW)
+  }, [chapter, artwork.id, reach])
 
-  function toggleRing(ring: RingId) {
-    setActiveRings((current) => {
-      if (current.includes(ring)) {
-        if (current.length === 1) return current
-        return current.filter((item) => item !== ring)
-      }
-      return [...current, ring]
-    })
+  const activeEvent =
+    chapterEvents.find((event) => event.id === eventId) ?? chapterEvents[0] ?? null
+
+  const stepIndex = activeEvent
+    ? chapterEvents.findIndex((event) => event.id === activeEvent.id)
+    : -1
+
+  function selectEvent(id: string) {
+    const event = artwork.events.find((item) => item.id === id)
+    if (!event) return
+    setChapter(event.ring)
+    setEventId(event.id)
+    setFocus(event.focus)
   }
 
+  function goStep(delta: number) {
+    if (chapter === 'studio') {
+      if (delta > 0) setChapter('artist')
+      return
+    }
+    if (!chapterEvents.length) return
+    const index = Math.max(0, stepIndex)
+    const next = chapterEvents[index + delta]
+    if (!next) return
+    setEventId(next.id)
+    setFocus(next.focus)
+  }
+
+  const pinPoints =
+    showPins && chapter !== 'studio'
+      ? chapterEvents.slice(0, 6).map((event) => ({
+          id: event.id,
+          focus: event.focus,
+          active: event.id === activeEvent?.id,
+        }))
+      : []
+
+  const stepLabel =
+    chapter === 'studio'
+      ? 'Chapter · The Making'
+      : chapterEvents.length
+        ? `Story ${Math.max(stepIndex + 1, 1)} of ${chapterEvents.length}`
+        : 'No stories in filter'
+
   return (
-    <div className="min-h-screen">
-      <header className="border-b border-rule bg-paper/55 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 md:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-serif text-[28px] tracking-tight text-ink md:text-[32px]">
-                Art in Context
-              </p>
-              <p className="mt-1 max-w-2xl text-[14.5px] leading-relaxed text-ink-soft">
-                Famous paintings, surrounded by what was happening in the artist’s life, in
-                politics, and in the wider world when each work was made.
-              </p>
-            </div>
-            <p className="max-w-xs text-right text-[12px] leading-relaxed text-ink-muted">
-              {artwork.museum}
-              <br />
-              {artwork.location}
+    <div className="min-h-screen pb-10">
+      <header className="border-b border-rule bg-void/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 md:flex-row md:items-end md:justify-between md:px-8">
+          <div>
+            <p className="font-serif text-[30px] tracking-tight text-ivory md:text-[34px]">
+              Art in Context
+            </p>
+            <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-ivory-soft">
+              A dark-room gallery guide: spotlight the canvas, step through the making, and the
+              world around each painting.
             </p>
           </div>
-          <ArtworkSwitcher
-            artworks={artworks}
-            currentId={artwork.id}
-            onSelect={(id) => setArtworkId(id)}
-          />
+          <ArtworkSearch currentId={artwork.id} onSelect={setArtworkId} />
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-4 md:px-8">
-        <div className="flex flex-col gap-3 border border-rule bg-paper/50 px-4 py-3 md:flex-row md:items-center md:justify-between">
-          <TimeReachSelector value={reach} onChange={setReach} />
-          <RingFilters activeRings={activeRings} onToggle={toggleRing} />
-        </div>
-      </div>
+      <GalleryStrip artworks={artworks} currentId={artwork.id} onSelect={setArtworkId} />
 
-      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-0 px-5 pb-10 md:px-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(340px,0.95fr)]">
-        <section className="min-w-0 border border-rule bg-paper/40 p-4 md:p-5 lg:border-r-0">
-          <StudioProcessCard artwork={artwork} />
-          <div className="mt-4">
-            <ContextStage
-              artwork={artwork}
-              events={eventViews}
-              selectedId={selectedEvent?.id ?? null}
-              onSelect={(event) => setSelectedEventId(event.id)}
+      <main className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-5 py-6 md:px-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(320px,1fr)] lg:gap-8 lg:py-8">
+        <section className="min-w-0">
+          <SpotlightCanvas
+            artwork={artwork}
+            focus={focus}
+            showPins={showPins}
+            pinPoints={pinPoints}
+            onPinClick={selectEvent}
+            onOpenLightbox={() => setLightbox(true)}
+            onReset={() => setFocus(OVERVIEW)}
+          />
+          <label className="mt-4 inline-flex cursor-pointer items-center gap-2 text-[12px] text-ivory-muted">
+            <input
+              type="checkbox"
+              checked={showPins}
+              onChange={(event) => setShowPins(event.target.checked)}
+              className="accent-amber"
             />
-          </div>
-          <p className="mt-4 text-center text-[11px] text-ink-muted">{artwork.imageCredit}</p>
+            Show canvas pins
+          </label>
         </section>
 
-        <div className="min-h-[560px] border border-rule lg:sticky lg:top-3 lg:h-[calc(100vh-1rem)] lg:max-h-[900px]">
-          <DetailPanel
-            event={selectedEvent}
-            creationYear={artwork.creationYear}
-            creationLabel={artwork.creationLabel}
+        <aside className="flex min-h-[640px] flex-col border border-rule bg-panel/90 p-4 md:p-5 lg:sticky lg:top-4 lg:max-h-[calc(100vh-1.5rem)]">
+          <ChapterRail
+            chapter={chapter}
+            onChapter={setChapter}
+            reach={reach}
+            onReach={setReach}
+            stepLabel={stepLabel}
+            onPrev={() => goStep(-1)}
+            onNext={() => goStep(1)}
+            canPrev={chapter === 'studio' ? false : stepIndex > 0}
+            canNext={
+              chapter === 'studio'
+                ? true
+                : stepIndex >= 0 && stepIndex < chapterEvents.length - 1
+            }
           />
-        </div>
+          <div className="mt-4 flex min-h-0 flex-1 flex-col">
+            <StoryPanel
+              mode={chapter === 'studio' ? 'studio' : 'event'}
+              artwork={artwork}
+              event={activeEvent}
+              eventList={chapterEvents}
+              activeEventId={activeEvent?.id ?? null}
+              onSelectEvent={selectEvent}
+            />
+          </div>
+        </aside>
       </main>
+
+      <InspectLightbox artwork={artwork} open={lightbox} onClose={() => setLightbox(false)} />
     </div>
   )
 }

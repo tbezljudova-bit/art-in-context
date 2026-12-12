@@ -1,30 +1,47 @@
-export type RingId = 'artist' | 'politics' | 'world'
+export type ThemeId = 'artist' | 'politics' | 'world'
+
+/** @deprecated use ThemeId — kept as alias for dataset field name */
+export type RingId = ThemeId
 
 export type LinkType = 'Direct link' | 'Studio context' | 'Historical backdrop'
 
 export type TimeReach = 'creation' | '1' | '2' | '5'
+
+export type ChapterId = 'studio' | ThemeId
 
 export interface SourceLink {
   label: string
   url: string
 }
 
+/** Zoom target on the painting (percent coords + scale) */
+export interface FocusRegion {
+  /** Horizontal center, 0–100 */
+  x: number
+  /** Vertical center, 0–100 */
+  y: number
+  /** CSS scale factor, typically 1.4–2.4 */
+  scale: number
+}
+
 export interface ContextEvent {
   id: string
   title: string
-  /** Crisp 2–4 word ring label shown on the stage (never truncated) */
+  /** Crisp 2–4 word label for lists and pins */
   shortLabel: string
   dateLabel: string
   /** Approximate year (decimal allowed for mid-year), used for time-window filtering */
   year: number
-  ring: RingId
+  ring: ThemeId
   linkType: LinkType
   whyItMatters: string
   context: string
   caveat?: string
   sources: SourceLink[]
-  /** Angle in degrees for ring placement (0 = top, clockwise) */
-  angle: number
+  /** Optional legacy ring angle (unused in dark-room layout) */
+  angle?: number
+  /** Spotlight zoom target on the canvas */
+  focus: FocusRegion
   featured?: boolean
 }
 
@@ -33,6 +50,7 @@ export interface StudioProcess {
   durationNote: string
   summary: string
   details: string[]
+  focus: FocusRegion
 }
 
 export interface Artwork {

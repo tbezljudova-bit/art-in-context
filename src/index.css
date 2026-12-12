@@ -4,23 +4,21 @@
   --font-serif: "Libre Baskerville", "Palatino Linotype", Palatino, serif;
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
 
-  --color-linen: #f4efe6;
-  --color-paper: #faf7f1;
-  --color-ink: #2a2622;
-  --color-ink-soft: #5c564e;
-  --color-ink-muted: #8a8278;
-  --color-rule: #d8d0c4;
-  --color-rule-strong: #c4baac;
-  --color-panel: #fbf8f3;
-  --color-frame: #e8e1d4;
+  --color-void: #111010;
+  --color-wall: #171615;
+  --color-panel: #1c1a19;
+  --color-elevated: #221f1d;
+  --color-ivory: #efe8dc;
+  --color-ivory-soft: #c9c0b2;
+  --color-ivory-muted: #8f877b;
+  --color-rule: #2e2a27;
+  --color-rule-strong: #3d3732;
+  --color-amber: #c4a574;
+  --color-amber-soft: color-mix(in srgb, #c4a574 22%, transparent);
 
-  --color-ring-artist: #8f6f4e;
-  --color-ring-politics: #5f6f7c;
-  --color-ring-world: #6a7a62;
-
-  --color-ring-artist-soft: color-mix(in srgb, #8f6f4e 18%, transparent);
-  --color-ring-politics-soft: color-mix(in srgb, #5f6f7c 18%, transparent);
-  --color-ring-world-soft: color-mix(in srgb, #6a7a62 18%, transparent);
+  --color-ring-artist: #c4a574;
+  --color-ring-politics: #8fa3b0;
+  --color-ring-world: #9aaf8e;
 }
 
 @layer base {
@@ -32,11 +30,11 @@
     margin: 0;
     min-height: 100vh;
     font-family: var(--font-sans);
-    color: var(--color-ink);
+    color: var(--color-ivory);
     background:
-      radial-gradient(ellipse 120% 80% at 20% 0%, #f8f3ea 0%, transparent 55%),
-      radial-gradient(ellipse 90% 70% at 100% 10%, #efe8dc 0%, transparent 45%),
-      linear-gradient(180deg, var(--color-linen) 0%, #efe8dc 100%);
+      radial-gradient(ellipse 80% 50% at 35% 30%, rgba(196, 165, 116, 0.07), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(255, 255, 255, 0.03), transparent 45%),
+      linear-gradient(180deg, var(--color-void) 0%, var(--color-wall) 100%);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -46,16 +44,21 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-ring-artist) 28%, white);
+    background: color-mix(in srgb, var(--color-amber) 40%, transparent);
+  }
+
+  /* Dark scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3d3732 transparent;
   }
 }
 
 @layer utilities {
-  .hairline {
-    border-color: var(--color-rule);
-  }
-
-  .text-balance {
-    text-wrap: balance;
+  .spotlight-glow {
+    box-shadow:
+      0 0 0 1px rgba(239, 232, 220, 0.06),
+      0 20px 80px rgba(0, 0, 0, 0.55),
+      0 0 120px rgba(196, 165, 116, 0.12);
   }
 }

@@ -1,4 +1,5 @@
 import type { Artwork } from '../types/artwork'
+import { extraArtworks } from './extraArtworks'
 
 /** Resolve public/ assets against Vite base (works on GitHub Pages subpath). */
 function publicAsset(path: string): string {
@@ -13,7 +14,7 @@ function publicAsset(path: string): string {
  * Dates, durations, and causal language are hedged where scholarship is uncertain.
  * Add new works by appending an Artwork object with the same shape.
  */
-export const artworks: Artwork[] = [
+const coreArtworks: Artwork[] = [
   {
     id: 'starry-night',
     title: 'The Starry Night',
@@ -36,7 +37,8 @@ export const artworks: Artwork[] = [
         'Scholarly estimate based on van Gogh’s letters and the painting’s wet-into-wet surface; exact studio hours are not documented.',
       summary:
         'Painted by day in the ground-floor studio at Saint-Paul-de-Mausole asylum in Saint-Rémy-de-Provence, drawing on the barred east-facing window view, sketches, and memory rather than a night plein-air session.',
-      details: [
+            focus: { x: 50, y: 40, scale: 1.45 },
+details: [
         'Van Gogh entered Saint-Paul-de-Mausole on 8 May 1889 and worked from a converted ground-floor room as studio.',
         'The swirling sky combines observation of the Rhône valley night with invented rhythms; the village is a composite.',
         'He described related night studies to Theo around mid-June 1889, including the cypress “as a splash of black” against the sky.',
@@ -53,7 +55,8 @@ export const artworks: Artwork[] = [
         linkType: 'Studio context',
         angle: -42,
         featured: true,
-        whyItMatters:
+                focus: { x: 48, y: 78, scale: 2.0 },
+whyItMatters:
           'The asylum’s architecture and restricted view—especially the east window with iron bars—are the physical conditions that shaped Starry Night’s elevated village and night sky.',
         context:
           'After the crisis in Arles, van Gogh voluntarily entered the asylum at Saint-Rémy. He was allotted a bedroom and a ground-floor room for painting, working under medical supervision while still prolific.',
@@ -77,7 +80,8 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Direct link',
         angle: 48,
-        whyItMatters:
+                focus: { x: 55, y: 35, scale: 1.9 },
+whyItMatters:
           'Van Gogh’s mid-June letter describes studying the night and a cypress “like a splash of black” on a starry field—language that closely matches the painting’s structure.',
         context:
           'Writing from Saint-Rémy, he told Theo he had a new study of a starry sky and discussed cypresses as a motif he wanted to treat like Egyptian obelisks—dark verticals against luminous space.',
@@ -99,7 +103,8 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 168,
-        whyItMatters:
+                focus: { x: 52, y: 72, scale: 2.1 },
+whyItMatters:
           'The famous swirling sky was composed indoors by daylight from memory and sketches of the view outside his barred window—not painted outdoors under stars.',
         context:
           'His bedroom looked east over the walled wheat fields and the Alpilles. Bars and the enclosed garden limited mobility but focused his attention on sky, cypress, and distant settlement.',
@@ -119,7 +124,8 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 218,
-        whyItMatters:
+                focus: { x: 62, y: 28, scale: 2.2 },
+whyItMatters:
           'The paint surface shows continuous, energetic strokes without long drying intervals—supporting the idea of a short, intense campaign rather than months of reworking.',
         context:
           'Technical study of Saint-Rémy canvases documents thick impasto and blended passages typical of van Gogh’s fast working method in 1889.',
@@ -141,7 +147,8 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: -78,
-        whyItMatters:
+                focus: { x: 50, y: 50, scale: 1.35 },
+whyItMatters:
           'France was politically tense while van Gogh painted in provincial isolation; the Republic’s fragility formed the national climate around his Saint-Rémy year, even if the canvas does not depict politics.',
         context:
           'General Georges Boulanger’s populist challenge peaked and collapsed in 1889, shaking confidence in parliamentary government just as Paris prepared the Exposition Universelle.',
@@ -163,7 +170,8 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: 78,
-        whyItMatters:
+                focus: { x: 50, y: 50, scale: 1.3 },
+whyItMatters:
           'While Paris celebrated industrial modernity with the new tower, van Gogh was painting a rural Provençal night—underscoring how far his subject stood from the capital’s spectacle.',
         context:
           'The 1889 world’s fair marked the French Revolution centennial. The Eiffel Tower opened to visitors in May, becoming an emblem of republican technology.',
@@ -183,7 +191,8 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: -138,
-        whyItMatters:
+                focus: { x: 78, y: 18, scale: 2.3 },
+whyItMatters:
           'Van Gogh’s letters show sustained curiosity about stars and planets; Starry Night participates in a wider late-19th-century fascination with the visible cosmos.',
         context:
           'Illustrated astronomy books and public observatories made celestial spectacle a shared cultural interest across Europe, including among artists who never painted as astronomers.',
@@ -205,6 +214,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: 132,
+        focus: { x: 18, y: 45, scale: 2.1 },
         whyItMatters:
           'Flattened color planes, bold contours, and daring cropping that van Gogh absorbed from Japanese prints remain audible in the painting’s graphic sky and cypress silhouette.',
         context:
@@ -225,6 +235,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: -110,
+        focus: { x: 50, y: 55, scale: 1.4 },
         whyItMatters:
           'Without Theo’s remittances and advocacy, the asylum stay—and thus the Saint-Rémy canvases including Starry Night—would have been financially impossible.',
         context:
@@ -260,7 +271,8 @@ export const artworks: Artwork[] = [
         'Ukiyo-e were collaborative: Hokusai drew the design; carvers and printers produced impressions over time. No single “painting duration” applies.',
       summary:
         'First design in the series Thirty-six Views of Mount Fuji, printed with Prussian blue and other pigments by publisher Nishimuraya Yohachi (Eijudō).',
-      details: [
+            focus: { x: 40, y: 40, scale: 1.5 },
+details: [
         'Key-block carving and color blocks were executed by specialized craftsmen after Hokusai’s drawing.',
         'Early impressions emphasize deep Prussian blue; later pulls vary as blocks wore and palettes shifted.',
         'Mount Fuji appears small and stable beneath a towering claw-like wave and flailing boats.',
@@ -277,6 +289,7 @@ export const artworks: Artwork[] = [
         linkType: 'Direct link',
         angle: -25,
         featured: true,
+        focus: { x: 55, y: 55, scale: 1.5 },
         whyItMatters:
           'The Great Wave is the opening icon of Hokusai’s Fuji series—the commercial and artistic frame that made this composition famous across Edo and later Europe.',
         context:
@@ -297,6 +310,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: 40,
+        focus: { x: 35, y: 40, scale: 1.9 },
         whyItMatters:
           'The wave’s saturated blue depends on Berlin (Prussian) blue, a relatively new import that transformed Japanese print color in Hokusai’s late career.',
         context:
@@ -317,6 +331,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 160,
+        focus: { x: 70, y: 55, scale: 1.7 },
         whyItMatters:
           'In his seventies Hokusai rebranded as Iitsu and poured energy into landscapes—The Great Wave belongs to this late flowering, not his earlier actor/courtesan work.',
         context:
@@ -337,6 +352,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: 110,
+        focus: { x: 60, y: 70, scale: 1.8 },
         whyItMatters:
           'The oshiokuri-bune boats tossed under the wave were part of the coastal supply routes that fed Edo—making the print’s drama socially legible to contemporary viewers.',
         context:
@@ -357,7 +373,8 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: -100,
-        whyItMatters:
+                focus: { x: 72, y: 48, scale: 2.0 },
+whyItMatters:
           'The print’s vision of nature’s power emerged in a still-closed Tokugawa order that would face foreign pressure within two decades—Fuji as calm national emblem beneath chaos.',
         context:
           'The Tenpō era (from 1830) brought famine and reform debates. Mount Fuji already carried sacred and national meanings.',
@@ -379,6 +396,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: 85,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'Crop failures soon after the print’s first issue deepened hardship across Japan; later viewers sometimes read the wave as omen, though that is retrospective.',
         context:
@@ -401,6 +419,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: -155,
+        focus: { x: 40, y: 35, scale: 1.85 },
         whyItMatters:
           'The plunging viewpoint and spatial recession under the wave show Hokusai’s long engagement with European perspective manuals circulating via Nagasaki.',
         context:
@@ -421,6 +440,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: 200,
+        focus: { x: 72, y: 48, scale: 2.15 },
         whyItMatters:
           'Mount Fuji’s tiny, steadfast presence would have resonated with pilgrims and townsfolk who knew the mountain as sacred destination and seasonal emblem.',
         context:
@@ -456,7 +476,8 @@ export const artworks: Artwork[] = [
         'Delacroix began soon after the July Revolution and finished in time for the 1831 Salon; exact day counts are not recorded.',
       summary:
         'A large studio allegory of the Trois Glorieuses, combining observed street types with a monumental female Liberty (Marianne) holding the tricolour.',
-      details: [
+            focus: { x: 52, y: 40, scale: 1.45 },
+details: [
         'Delacroix wrote that if he could not fight for the homeland, he would paint for it.',
         'Studies of street fighters, a student-type figure, and corpses structured the pyramid of bodies beneath Liberty.',
         'Shown at the Salon of 1831 and purchased by the French state.',
@@ -473,6 +494,7 @@ export const artworks: Artwork[] = [
         linkType: 'Direct link',
         angle: -20,
         featured: true,
+        focus: { x: 52, y: 35, scale: 1.7 },
         whyItMatters:
           'The painting is an immediate allegorical response to the three days that overthrew Charles X—Liberty’s raised flag literalizes that uprising.',
         context:
@@ -493,6 +515,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Direct link',
         angle: 45,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'The ordinances that sparked the revolt are the political fuse; without them, Delacroix’s barricade allegory would not exist.',
         context:
@@ -513,6 +536,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 175,
+        focus: { x: 50, y: 40, scale: 1.5 },
         whyItMatters:
           'His own wording frames the canvas as civic duty—clarifying that the work was conceived as public allegory, not private mythology.',
         context:
@@ -533,6 +557,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 200,
+        focus: { x: 50, y: 50, scale: 1.3 },
         whyItMatters:
           'Public exhibition cemented the image as the visual shorthand of 1830—and exposed it to state purchase and later political discomfort.',
         context:
@@ -553,6 +578,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Direct link',
         angle: -110,
+        focus: { x: 78, y: 42, scale: 2.2 },
         whyItMatters:
           'The cathedral towers locate the allegory in Paris and recall fighting around the Île de la Cité—anchoring myth in a real cityscape.',
         context:
@@ -573,6 +599,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: 95,
+        focus: { x: 50, y: 55, scale: 1.4 },
         whyItMatters:
           'Attacks on journalists helped ignite the Trois Glorieuses; the painting’s street coalition echoes the broad social anger those press laws unleashed.',
         context:
@@ -593,6 +620,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: -155,
+        focus: { x: 55, y: 30, scale: 1.8 },
         whyItMatters:
           'Delacroix’s color, motion, and allegorical body language continue the Romantic challenge to neoclassical restraint—Liberty is as much style manifesto as news image.',
         context:
@@ -613,6 +641,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: 140,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'The regime that emerged from the barricades soon bought—and later sequestered—the painting, revealing how contested its revolutionary message remained.',
         context:
@@ -648,7 +677,8 @@ export const artworks: Artwork[] = [
         'No contracts or diaries survive for this painting. Duration is inferred from Vermeer’s small output and layered technique.',
       summary:
         'A tronie (character study) rather than a documented portrait: a girl in exoticizing turban and oversized pearl-like earring, built with careful optical effects and ultramarine.',
-      details: [
+            focus: { x: 50, y: 42, scale: 1.55 },
+details: [
         'Infrared and other technical studies show adjustments to the earring, headscarf, and soft focus transitions.',
         'Vermeer’s camera obscura debates continue; whether or not he used optics, the painting stages a momentary turn toward the viewer.',
         'The “pearl” may be glass or varnished material—its scale is improbably large for a real pearl.',
@@ -665,6 +695,7 @@ export const artworks: Artwork[] = [
         linkType: 'Studio context',
         angle: -30,
         featured: true,
+        focus: { x: 50, y: 45, scale: 1.6 },
         whyItMatters:
           'Reading the work as a tronie—not a named portrait—explains the costume fantasy and intimate address without inventing a biographical sitter story.',
         context:
@@ -685,6 +716,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 35,
+        focus: { x: 48, y: 28, scale: 2.2 },
         whyItMatters:
           'Natural ultramarine (lapis lazuli) was among the most expensive pigments; its use signals ambition and careful material choice in a small canvas.',
         context:
@@ -705,6 +737,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 155,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'The painting belongs to Vermeer’s Delft maturity—slow production, domestic interiors, and optical refinement—rather than Amsterdam’s larger portrait industry.',
         context:
@@ -725,6 +758,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: -100,
+        focus: { x: 50, y: 50, scale: 1.3 },
         whyItMatters:
           'While Vermeer painted quiet interiors and tronies, the Dutch Republic was at war with England—reminding us how sealed his studio world could feel against geopolitics.',
         context:
@@ -747,6 +781,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: 90,
+        focus: { x: 50, y: 50, scale: 1.3 },
         whyItMatters:
           'A prosperous burgher market for cabinet pictures made possible Vermeer’s small, labor-intensive panels and canvases sold outside princely courts.',
         context:
@@ -767,6 +802,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: -150,
+        focus: { x: 58, y: 48, scale: 2.3 },
         whyItMatters:
           'Soft-focus highlights and spatial compression fuel arguments that Vermeer used optical devices—shaping how we understand the girl’s luminous presence.',
         context:
@@ -789,6 +825,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: 120,
+        focus: { x: 45, y: 22, scale: 2.0 },
         whyItMatters:
           'The turban and jacket are studio costume, not ethnographic reportage—part of a European taste for “exotic” dress in tronies and tronies-like portraits.',
         context:
@@ -809,6 +846,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 205,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'Guild membership authorized Vermeer to sell paintings professionally in Delft—the institutional baseline for every canvas that followed, including this one.',
         context:
@@ -844,7 +882,8 @@ export const artworks: Artwork[] = [
         'Preparatory work included interviews, wax models, and cadaver studies; the huge canvas was completed for the Salon of 1819.',
       summary:
         'Géricault reconstructed the 1816 Méduse shipwreck as a modern history painting: survivors sight a rescue ship from a makeshift raft after days of horror.',
-      details: [
+            focus: { x: 55, y: 50, scale: 1.4 },
+details: [
         'He interviewed survivors including carpenter Correard and surgeon Savigny and built a scale model of the raft.',
         'Studied bodies in hospitals and morgues to render dying flesh without academic idealization.',
         'Exhibited at the 1819 Salon under a cautious title (“Scene of Shipwreck”) yet read immediately as political critique.',
@@ -861,6 +900,7 @@ export const artworks: Artwork[] = [
         linkType: 'Direct link',
         angle: -25,
         featured: true,
+        focus: { x: 55, y: 55, scale: 1.5 },
         whyItMatters:
           'The painting restages a real naval disaster caused by an incompetent royalist captain—turning journalism into monumental history painting.',
         context:
@@ -881,6 +921,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Direct link',
         angle: 40,
+        focus: { x: 70, y: 35, scale: 1.9 },
         whyItMatters:
           'Savigny and Correard’s account gave Géricault narrative specifics—and made the scandal public before he stretched the canvas.',
         context:
@@ -901,6 +942,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 155,
+        focus: { x: 30, y: 70, scale: 2.0 },
         whyItMatters:
           'The painting’s unflinching bodies come from direct study of death—Géricault’s process is inseparable from its moral shock.',
         context:
@@ -921,6 +963,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 200,
+        focus: { x: 50, y: 60, scale: 1.7 },
         whyItMatters:
           'Carpenter’s measurements and a physical model let Géricault engineer the diagonal surge of figures toward the distant Argus.',
         context:
@@ -941,6 +984,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: -105,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'Appointing an inexperienced émigré captain was widely blamed on Restoration patronage—so the canvas was received as liberal indictment.',
         context:
@@ -961,6 +1005,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 95,
+        focus: { x: 50, y: 45, scale: 1.4 },
         whyItMatters:
           'Public exhibition turned private studio research into political theater; critics argued over taste, scale, and message.',
         context:
@@ -981,6 +1026,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: -155,
+        focus: { x: 72, y: 28, scale: 2.1 },
         whyItMatters:
           'The Méduse was sailing to reassert French control in Senegal; the human disaster unfolded inside colonial ambition, widening the painting’s historical frame.',
         context:
@@ -1003,6 +1049,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: 125,
+        focus: { x: 55, y: 40, scale: 1.6 },
         whyItMatters:
           'Choosing a newspaper scandal over antique myth helped define French Romanticism’s claim on contemporary life at epic scale.',
         context:
@@ -1038,7 +1085,8 @@ export const artworks: Artwork[] = [
         'Monet dated the canvas 1872; traditional accounts place the view in Le Havre harbor at sunrise. Session length is not documented.',
       summary:
         'A rapidly brushed harbor sketch of mist, boats, and an orange sun—shown in 1874 as Impression, Sunrise and later used (sometimes mockingly) to name Impressionism.',
-      details: [
+            focus: { x: 60, y: 40, scale: 1.5 },
+details: [
         'Painted from a hotel or harbor vantage in Monet’s home port of Le Havre.',
         'Loose broken color and visible strokes prioritize atmospheric effect over finish.',
         'Catalogued at the 1874 exhibition as Impression, soleil levant.',
@@ -1055,6 +1103,7 @@ export const artworks: Artwork[] = [
         linkType: 'Direct link',
         angle: -20,
         featured: true,
+        focus: { x: 50, y: 50, scale: 1.4 },
         whyItMatters:
           'Shown at Nadar’s studio with the Société Anonyme, the painting supplied both a title and a lightning rod for critics—and ultimately a movement name.',
         context:
@@ -1075,6 +1124,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Direct link',
         angle: 45,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'Leroy mocked the “impression” of the harbor scene in Le Charivari; the insult stuck and rebranded the group.',
         context:
@@ -1095,6 +1145,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 155,
+        focus: { x: 55, y: 55, scale: 1.6 },
         whyItMatters:
           'The industrial port of Monet’s childhood supplies the motif: cranes, clippers, and smoke dissolved into orange light.',
         context:
@@ -1115,6 +1166,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: -100,
+        focus: { x: 50, y: 50, scale: 1.3 },
         whyItMatters:
           'Monet had fled to London during the war; the 1872 harbor painting arrives in a France rebuilding after defeat and the Commune—quiet industry after catastrophe.',
         context:
@@ -1137,6 +1189,7 @@ export const artworks: Artwork[] = [
         ring: 'politics',
         linkType: 'Historical backdrop',
         angle: 95,
+        focus: { x: 50, y: 50, scale: 1.3 },
         whyItMatters:
           'A fragile new republic formed the civic backdrop for artists seeking markets and exhibitions beyond state Salon control.',
         context:
@@ -1157,6 +1210,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Studio context',
         angle: -155,
+        focus: { x: 62, y: 42, scale: 2.0 },
         whyItMatters:
           'Industrial paint tubes and brighter pigments enabled rapid outdoor or near-motif work—the practical basis of Impressionist sketch aesthetics.',
         context:
@@ -1177,6 +1231,7 @@ export const artworks: Artwork[] = [
         ring: 'world',
         linkType: 'Historical backdrop',
         angle: 120,
+        focus: { x: 40, y: 60, scale: 1.7 },
         whyItMatters:
           'A rebuilt capital, rail tourism, and dealer networks created audiences for sketches of modern life and light—including harbor impressions sold outside academic taste.',
         context:
@@ -1197,6 +1252,7 @@ export const artworks: Artwork[] = [
         ring: 'artist',
         linkType: 'Studio context',
         angle: 205,
+        focus: { x: 50, y: 50, scale: 1.35 },
         whyItMatters:
           'Monet signed the work 1872; some historians have debated whether a later revisit occurred, so honest presentation keeps the traditional November 1872 Le Havre account while noting uncertainty.',
         context:
@@ -1214,8 +1270,20 @@ export const artworks: Artwork[] = [
   },
 ]
 
+export const artworks: Artwork[] = [...coreArtworks, ...extraArtworks]
+
 export const defaultArtworkId = 'starry-night'
 
 export function getArtworkById(id: string): Artwork | undefined {
   return artworks.find((artwork) => artwork.id === id)
+}
+
+export function searchArtworks(query: string): Artwork[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return artworks
+  return artworks.filter(
+    (artwork) =>
+      artwork.title.toLowerCase().includes(q) ||
+      artwork.artist.toLowerCase().includes(q),
+  )
 }
